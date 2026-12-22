@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+
+<html lang="en" class="no-js">
+
+<head id="Head1">
+    <meta charset="utf-8" />
+    <title>
+        Kolly - Buy PIN
+    </title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <meta name="description" />
+    <meta name="author" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&amp;subset=all" rel="stylesheet"
+        type="text/css" />
+    <link href="assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="assets/global/plugins/uniform/css/uniform.default.css" rel="stylesheet" type="text/css" />
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN PAGE LEVEL STYLES -->
+    <link href="assets/global/plugins/select2/select2.css" rel="stylesheet" type="text/css" />
+    <link href="assets/admin/pages/css/login-soft.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        .init-pay {
+            color: #294438;
+            font-family: 'Segoe UI', Arial, sans-serif
+        }
+
+        .candpay-modern .account:has(.init-pay) {
+            padding: 0 !important;
+            max-width: 980px;
+            overflow: hidden
+        }
+
+        .init-pay .ip-heading {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 20px 22px;
+            background: linear-gradient(115deg, #eef8f1, #fff);
+            border-bottom: 1px solid #dfeae3
+        }
+
+        .init-pay .ip-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px !important;
+            background: #dff0e5;
+            color: #19724a;
+            flex-shrink: 0
+        }
+
+        .init-pay .ip-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: middle
+        }
+
+        .candpay-modern .init-pay h1 {
+            font-size: 22px;
+            margin: 0 0 4px;
+            color: #234d37;
+            font-weight: 600;
+            line-height: 1.3
+        }
+
+        .init-pay .ip-heading p {
+            font-size: 12px;
+            color: #6c8575;
+            margin: 0;
+            line-height: 1.5
+        }
+
+        .init-pay .ip-body {
+            padding: 20px 22px
+        }
+
+        .init-pay .ip-modes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px
+        }
+
+        .init-pay .ip-modes>span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f5faf7;
+            border: 1px solid #d6e6dc;
+            border-radius: 7px !important;
+            padding: 10px 15px;
+            min-width: 155px;
+            color: #365e46
+        }
+
+        .init-pay .ip-modes label {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .init-pay .ip-modes input {
+            accent-color: #196c48;
+            margin: 0
+        }
+
+        .init-pay .ip-modes>span:has(input:checked) {
+            background: #e6f3eb;
+            border-color: #41916a
+        }
+
+        .init-pay .ip-lookup {
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) auto;
+            align-items: end;
+            gap: 12px;
+            padding: 14px;
+            background: #f6faf7;
+            border: 1px solid #dfeae3;
+            border-radius: 9px !important
+        }
+
+        .init-pay .ip-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #607e6b;
+            margin: 0 0 6px
+        }
+
+        .init-pay .ip-hint {
+            font-size: 11px;
+            color: #789080;
+            margin: 7px 0 0
+        }
+
+        .init-pay .ip-profile {
+            width: 100%;
+            height: 40px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            padding: 9px 11px;
+            border: 1px solid #cddfd3;
+            border-radius: 6px !important;
+            background: #fff;
+            color: #294e39
+        }
+
+        .init-pay .ip-profile:focus {
+            outline: 2px solid #38856333;
+            border-color: #388563
+        }
+
+        .init-pay .ip-lookup-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .candpay-modern .init-pay .ip-button {
+            height: auto;
+            min-height: 40px;
+            border: 1px solid #196c48 !important;
+            border-radius: 6px !important;
+            padding: 9px 14px 9px 37px !important;
+            background-color: #196c48 !important;
+            color: #fff !important;
+            font-size: 12px !important;
+            font-weight: 600;
+            white-space: normal;
+            cursor: pointer
+        }
+
+        .candpay-modern .init-pay .ip-button:hover {
+            background-color: #125337 !important
+        }
+
+        .candpay-modern .init-pay .ip-button.is-processing,
+        .candpay-modern .init-pay .ip-button.is-processing:hover {
+            opacity: .55 !important;
+            background-color: #196c48 !important;
+            cursor: progress !important
+        }
+
+        .candpay-modern .init-pay .ip-secondary {
+            background-color: #f0f7f3 !important;
+            color: #196c48 !important;
+            background-image: none !important;
+            padding-left: 14px !important
+        }
+
+        .init-pay .ip-details {
+            margin-top: 16px;
+            border: 1px solid #dfeae3;
+            border-radius: 9px !important;
+            overflow: hidden
+        }
+
+        .init-pay .ip-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f7f3;
+            padding: 11px 14px;
+            border-bottom: 1px solid #dfeae3
+        }
+
+        .candpay-modern .init-pay h2 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            color: #38674d
+        }
+
+        .init-pay .ip-person {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 0;
+            padding: 14px
+        }
+
+        .init-pay .ip-person>div {
+            min-width: 0
+        }
+
+        .init-pay dt {
+            font-size: 11px;
+            color: #789080;
+            font-weight: 500;
+            margin-bottom: 5px
+        }
+
+        .init-pay dd {
+            font-size: 13px;
+            color: #294e39;
+            font-weight: 600;
+            margin: 0;
+            overflow-wrap: anywhere
+        }
+
+        .init-pay .ip-email {
+            margin: 0 14px 14px
+        }
+
+        .init-pay .ip-email input {
+            width: 100% !important;
+            max-width: 100%;
+            height: 38px;
+            border: 1px solid #cddfd3;
+            border-radius: 6px !important;
+            padding: 8px 10px;
+            font-size: 13px
+        }
+
+        .init-pay .ip-eligibility {
+            margin: 0 14px
+        }
+
+        .init-pay .ip-eligibility>span {
+            display: block;
+            font-size: 12px !important;
+            line-height: 1.65;
+            margin-bottom: 12px
+        }
+
+        .init-pay .ip-eligibility>span[id*="lblUnderAge"] {
+            padding: 10px 12px;
+            background: #fff8ed;
+            border: 1px solid #ead8b9;
+            border-radius: 6px !important;
+            color: #8f5824 !important;
+            font-weight: 500 !important
+        }
+
+        .init-pay .ip-eligibility label {
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 6px;
+            color: #6a4b35
+        }
+
+        .init-pay .ip-payment {
+            border-top: 1px solid #e2ebe5;
+            padding: 14px;
+            background: #fbfdfb
+        }
+
+        .init-pay .ip-payment p {
+            font-size: 11px;
+            color: #789080;
+            margin: 5px 0 12px
+        }
+
+        .init-pay .ip-pay-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .init-pay .ip-pay-actions input {
+            flex: 1;
+            min-width: 180px
+        }
+
+        .init-pay .ip-help {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 12px 14px;
+            background: #f6faf7;
+            border: 1px solid #dfeae3;
+            border-radius: 8px !important;
+            margin-top: 16px;
+            font-size: 12px;
+            line-height: 1.65;
+            color: #6c8575
+        }
+
+        .init-pay .ip-help .ip-icon {
+            flex-shrink: 0;
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            color: #56856a
+        }
+
+        .init-pay .ip-help a {
+            color: #196c48;
+            font-weight: 600;
+            text-decoration: underline
+        }
+
+        .init-pay .ip-progress {
+            position: fixed;
+            right: 16px;
+            top: 16px;
+            z-index: 10050;
+            padding: 10px 14px;
+            background: white;
+            border: 1px solid #dfeae3;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 18px #0001;
+            font-size: 12px;
+            color: #38674d
+        }
+
+        @media(max-width:650px) {
+            .init-pay .ip-heading {
+                padding: 16px
+            }
+
+            .init-pay .ip-body {
+                padding: 14px
+            }
+
+            .candpay-modern .init-pay h1 {
+                font-size: 19px
+            }
+
+            .init-pay .ip-lookup {
+                grid-template-columns: 1fr
+            }
+
+            .init-pay .ip-lookup-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+                width: 100%
+            }
+
+            .init-pay .ip-lookup-actions input {
+                width: 100%
+            }
+
+            .init-pay .ip-person {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px
+            }
+
+            .init-pay .ip-modes {
+                gap: 8px
+            }
+
+            .init-pay .ip-modes>span {
+                flex: 1;
+                min-width: 125px;
+                padding: 9px 11px
+            }
+
+            .init-pay .ip-pay-actions {
+                flex-direction: column
+            }
+
+            .init-pay .ip-pay-actions input {
+                width: 100%;
+                min-width: 0
+            }
+
+            .init-pay .ip-profile,
+            .init-pay .ip-email input {
+                font-size: 16px
+            }
+        }
+
+        @media print {
+
+            .init-pay .ip-lookup,
+            .init-pay .ip-modes,
+            .init-pay .ip-payment,
+            .init-pay .ip-help {
+                display: none
+            }
+        }
+
+        /* Align actions with the input rather than the help text below it. */
+        .init-pay .ip-lookup {
+            column-gap: 12px;
+            row-gap: 7px
+        }
+
+        .init-pay .ip-lookup>div:first-child {
+            min-width: 0
+        }
+
+        .init-pay .ip-lookup>.ip-hint {
+            grid-column: 1/-1;
+            margin: 0;
+            line-height: 1.5
+        }
+
+        .init-pay .ip-lookup-actions {
+            flex-wrap: nowrap;
+            align-items: stretch
+        }
+
+        .candpay-modern .init-pay .ip-lookup-actions .ip-button {
+            height: 40px !important;
+            min-height: 40px;
+            white-space: nowrap
+        }
+
+        @media(max-width:650px) {
+            .init-pay .ip-lookup>.ip-hint {
+                grid-row: 2
+            }
+
+            .init-pay .ip-lookup-actions {
+                grid-row: 3;
+                gap: 8px;
+                margin-top: 3px
+            }
+        }
+
+        .bg-slideshow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: #f4f8f5;
+            /* fallback color while images load */
+        }
+
+        .bg-slideshow__slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            will-change: opacity;
+        }
+
+        /* Replace with your two actual image paths */
+        .bg-slideshow__slide--one {
+            background-image: url("assets/admin/pages/media/bg/3.jpg");
+            animation: bgFadeOne 20s ease-in-out infinite;
+        }
+
+        .bg-slideshow__slide--two {
+            background-image: url("assets/admin/pages/media/bg/4.jpg");
+            animation: bgFadeTwo 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFadeOne {
+            0% {
+                opacity: 1;
+            }
+
+            45% {
+                opacity: 1;
+            }
+
+            55% {
+                opacity: 0;
+            }
+
+            95% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes bgFadeTwo {
+            0% {
+                opacity: 0;
+            }
+
+            45% {
+                opacity: 0;
+            }
+
+            55% {
+                opacity: 1;
+            }
+
+            95% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bg-slideshow__slide--one {
+                animation: none;
+                opacity: 1;
+            }
+
+            .bg-slideshow__slide--two {
+                display: none;
+            }
+        }
+        .Searchfield {
+            width: 150px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 40px;
+            font-size: 13px;
+            background-color: white;
+            background-image: url('images/searchico.png');
+            background-position: 10px 6px;
+            background-repeat: no-repeat;
+            padding: 8px 20px 5px 40px;
+            -webkit-transition: width 0.4s ease-in-out;
+            transition: width 0.4s ease-in-out;
+        }
+
+        .Searchfield:focus {
+            width: 100%;
+        }
+
+        .Modal_trans {
+            opacity: 0.8;
+            filter: alpha(opacity=60);
+            background: grey;
+        }
+
+        .container {
+            z-index: 10000;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/admin/css/candpay-modernf659.css?v=20261209.1" />
+    <link
+        href="WebResource7a69.css?d=hcXDZhXiidgsQUtEo5iT399e658hGdIVGiMMjDdnqKPgeIsOZfrQN37S24Mw7zpYCgFjUImZKSFcjvch-TiPCN-IVWYXyR8_0Cjs3_knTlkDuXfWMsAYafF-GrpTJdjomrpbM3EF6tSoh0l-hBmzy9S_f3Pi9AiPmqiXYQhcs141&amp;t=636060034340000000"
+        type="text/css" rel="stylesheet" />
+    <style>
+        .cp-sales-page {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #294438;
+            background: #fff;
+        }
+        .cp-sales-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 22px;
+            background: #f4f9f6;
+            border-bottom: 1px solid #dfeae3;
+        }
+        .cp-sales-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #174e38;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cp-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: #fff;
+            border: 1px solid #d5e3da;
+            border-radius: 6px;
+            color: #294e39;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cp-back-btn:hover { background: #eef6f1; }
+        .cp-receipt-body { padding: 24px 28px; }
+        .cp-receipt-title-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e6eeea;
+            margin-bottom: 6px;
+        }
+        .cp-receipt-title-row img { height: 42px; width: auto; }
+        .cp-receipt-title-row h2 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 600;
+            color: #174e38;
+        }
+        .cp-receipt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 36px;
+        }
+        .cp-receipt-row {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf2ee;
+            font-size: 13px;
+            align-items: start;
+        }
+        .cp-receipt-label { color: #6c8575; font-weight: 500; }
+        .cp-receipt-val { color: #294438; overflow-wrap: anywhere; }
+        .cp-receipt-val.is-bold { font-weight: 700; }
+        .cp-receipt-actions { margin-top: 20px; }
+        .cp-print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: #0d6e47;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cp-print-btn:hover { background: #095536; }
+        @media (max-width: 720px) {
+            .cp-receipt-grid { grid-template-columns: 1fr; }
+            .cp-receipt-row { grid-template-columns: 120px 1fr; }
+            .cp-receipt-body { padding: 16px; }
+        }
+        @media print {
+            .bg-slideshow, .logo, .copyright, .cp-back-btn, .cp-receipt-actions { display: none !important; }
+            .account { box-shadow: none !important; border: none !important; }
+        }
+    </style>
+</head>
+
+<body class="candpay-modern login" style="background:#fff">
+    <div class="bg-slideshow" aria-hidden="true">
+        <div class="bg-slideshow__slide bg-slideshow__slide--one"></div>
+        <div class="bg-slideshow__slide bg-slideshow__slide--two"></div>
+    </div>
+    <!-- BEGIN LOGO -->
+    <div class="logo">
+        <a href="./">
+
+            <img src="assets/admin/img/logo_big.png" alt="logo" />
+        </a>
+    </div>
+    <!-- END LOGO -->
+    <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+    <div class="menu-toggler sidebar-toggler">
+    </div>
+    <!-- END SIDEBAR TOGGLER BUTTON -->
+
+    <!-- BEGIN REGISTRATION FORM -->
+    <div id="dvform" class="row" style="margin-left:2px;margin-right:2px">
+        <div class="col-md-8  col-md-offset-2 ">
+            <div class="account" style="background-color:#fff">
+                <div id="MainContent_dvcontent" class="init-pay">
+                    <header class="ip-heading"><span class="ip-mark"><svg class="ip-icon" viewBox="0 0 24 24"
+                                aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="M3 10h18M7 15h3" />
+                            </svg></span>
+                        <div>
+                            <h1>Buy or retrieve your registration PIN</h1>
+                            <p>Verify your profile code to continue with UTME or Direct Entry.</p>
+                        </div>
+                    </header>
+                    <form method="post" action="" id="ctl00" class="login-form">
+                        <div id="MainContent_ctl02">
+                            <div class="ip-body">
+                                <div id="MainContent_ctl04" style="display:none;">
+                                    <div class="ip-progress" role="status">Please wait...</div>
+                                </div>
+                                <div class="ip-modes" role="group" aria-label="PIN service"><input
+                                        id="MainContent_rdbBuy" type="radio" name="ctl00$MainContent$type"
+                                        value="rdbBuy" checked="checked" /><label for="MainContent_rdbBuy">Procure
+                                        PIN</label><input id="MainContent_rdbRetrieve" type="radio"
+                                        name="ctl00$MainContent$type" value="rdbRetrieve" /><label
+                                        for="MainContent_rdbRetrieve">Retrieve PIN</label></div>
+                                <div class="ip-lookup">
+                                    <div><label for="MainContent_Code" class="ip-label">Profile code</label><input
+                                            name="ctl00$MainContent$Code" type="text" id="MainContent_Code"
+                                            class="ip-profile" autocomplete="off" placeholder="Profile Code"
+                                            required="" /></div>
+                                    <div class="ip-lookup-actions">
+                                        <input type="submit" name="ctl00$MainContent$btnDetails" value="Get details"
+                                            id="MainContent_btnDetails" class="ip-button" Border="" />
+                                        <input type="submit" name="ctl00$MainContent$btnUTMERetrieve" value="Get UTME PIN"
+                                            id="MainContent_btnUTMERetrieve" class="ip-button" style="display:none;" Border="" />
+                                        <input type="submit" name="ctl00$MainContent$btnDERetrieve" value="Get DE PIN"
+                                            id="MainContent_btnDERetrieve" class="ip-button" style="display:none;" Border="" />
+                                    </div>
+                                    <p class="ip-hint">Enter the profile code associated with your registration.</p>
+                                </div>
+                                <!-- Error message if Profile Code fails -->
+                                <p id="verify-error" style="display:none; color:#c0392b; font-size:12px; font-weight:600; margin-top:10px;"></p>
+
+                                <!-- Hidden until "Get details" succeeds -->
+                                <div id="dvall" style="display:none;">
+                                    <div id="MainContent_pnlDetails" class="ip-details">
+                                        <div class="ip-section-heading">
+                                            <svg class="ip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                <circle cx="12" cy="8" r="4"></circle>
+                                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                                            </svg>
+                                            <h2>Your personal details</h2>
+                                        </div>
+
+                                        <dl class="ip-person">
+                                            <div>
+                                                <dt>Surname</dt>
+                                                <dd><span id="MainContent_lblsName">-</span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>First name</dt>
+                                                <dd><span id="MainContent_lblFname">-</span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>Middle name</dt>
+                                                <dd><span id="MainContent_lblmName">-</span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>GSM number</dt>
+                                                <dd>
+                                                    <span id="MainContent_LblGSMNo">
+                                                        <input type="tel" id="MainContent_txtGSM" placeholder="08012345678"
+                                                            style="width:100%; height:32px; border:1px solid #cddfd3; border-radius:6px; padding:4px 8px; font-size:13px; font-weight:500; color:#294e39;" />
+                                                    </span>
+                                                </dd>
+                                            </div>
+                                        </dl>
+
+                                        <div class="ip-email">
+                                            <label for="MainContent_txtEmail" class="ip-label">Email address for payment details</label>
+                                            <input name="ctl00$MainContent$txtEmail" type="email" id="MainContent_txtEmail"
+                                                class="form-control" placeholder="e.g. candidate@gmail.com">
+                                        </div>
+
+                                        <div class="ip-eligibility"></div>
+
+                                        <div class="ip-payment">
+                                            <h2>Choose your registration option</h2>
+                                            <p>Review the current fee on your chosen option before continuing.</p>
+                                            <div class="ip-pay-actions">
+                                                <input type="button" name="ctl00$MainContent$btnUTMEMock"
+                                                    value="Pay For UTME with Mock" id="MainContent_btnUTMEMock"
+                                                    class="ip-button" style="padding-left:14px !important;" />
+                                                <input type="button" name="ctl00$MainContent$btnUTME"
+                                                    value="Pay For UTME" id="MainContent_btnUTME"
+                                                    class="ip-button" style="padding-left:14px !important;" />
+                                                <input type="button" name="ctl00$MainContent$btnDE"
+                                                    value="Pay For DE" id="MainContent_btnDE"
+                                                    class="ip-button" style="padding-left:14px !important;" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ip-help"><svg class="ip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M12 11v6M12 7h.01" />
+                                    </svg>
+                                    <div>Already paid but cannot retrieve your PIN? <a href="querypayment/"
+                                            target="_blank" rel="noopener">Check your payment status</a> using your
+                                        transaction ID or reference.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- Receipt View (Hidden until PIN is bought or retrieved) -->
+                <div id="receipt-view" class="cp-page cp-sales-page" style="display:none;">
+                    <div class="cp-sales-header">
+                        <h3><i class="fa fa-newspaper-o"></i> <span id="rcpt-page-title">Sales of Form (UTME)</span></h3>
+                        <button type="button" id="rcpt-back-btn" class="cp-back-btn">&larr; Back</button>
+                    </div>
+                    <div id="rcpt-print-area" class="cp-receipt-body">
+                        <div class="cp-receipt-title-row">
+                            <img src="assets/admin/img/logo_big.png" alt="Logo" />
+                            <h2 id="rcpt-heading">JAMB 2027 UTME PIN Vending Details</h2>
+                        </div>
+                        <div class="cp-receipt-grid">
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Registration Type:</span><span id="rcpt-type" class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Name:</span><span id="rcpt-name" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Receipt No:</span><span id="rcpt-ref" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Profile Code:</span><span id="rcpt-profile" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">PIN:</span><span id="rcpt-pin" class="cp-receipt-val is-bold" style="letter-spacing:1px;">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Date/Time Vended:</span><span id="rcpt-date" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Email:</span><span id="rcpt-email" class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">GSM No:</span><span id="rcpt-gsm" class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Teller Name:</span><span class="cp-receipt-val is-bold">Kolly Online</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">SellingPoint Name:</span><span class="cp-receipt-val is-bold">Kolly e-PIN Portal</span></div>
+                            <div class="cp-receipt-row" style="grid-column: 1 / -1; border-bottom:none;">
+                                <span class="cp-receipt-label">Amount:</span>
+                                <span id="rcpt-amount" class="cp-receipt-val">-</span>
+                            </div>
+                        </div>
+                        <div class="cp-receipt-actions">
+                            <button type="button" id="rcpt-print-btn" class="cp-print-btn">
+                                <i class="fa fa-print"></i> Print Receipt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END LOGIN -->
+    <div class="copyright" style="color:#235b2b;">
+        2026 &copy; Joint Admissions and Matriculation Board (JAMB)
+    </div>
+    <!-- Styling for JAMB Error Popup -->
+    <!-- Exact JAMB Error Modal Styling -->
+    <style>
+        #jamb-error-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #jamb-error-modal {
+            position: relative !important;
+            width: 460px !important;
+            max-width: 92vw !important;
+            height: 187.5px !important;
+            background: #ffffff !important;
+            border-radius: 14px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25) !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-close {
+            position: absolute !important;
+            top: 16px !important;
+            right: 18px !important;
+            background: transparent !important;
+            border: none !important;
+            color: #5f6d66 !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            cursor: pointer !important;
+            padding: 4px 6px !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-close:hover {
+            color: #000000 !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-head {
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+            padding: 22px 24px 0 24px !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-icon {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 8px !important;
+            background: #fdecec !important;
+            color: #c93b2b !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 22px !important;
+            font-weight: 700 !important;
+            flex-shrink: 0 !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-title {
+            margin: 0 !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            color: #174e38 !important;
+            line-height: 1.2 !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-content {
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            color: #5c6b63 !important;
+            padding: 0 24px 12px 78px !important; /* Lines up straight under "Error..." */
+            margin: -6px 0 0 0 !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-actions {
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            background: #f8fbf9 !important;
+            border-top: 1px solid #eaf1ed !important;
+            padding: 12px 24px !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-button {
+            background: #077049 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 5px !important;
+            min-width: 82px !important;
+            height: 38px !important;
+            padding: 0 24px !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+        }
+
+        #jamb-error-modal .jamb-modal-message-button:hover {
+            background: #055839 !important;
+        }
+        #jamb-error-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+    </style>
+
+    <!-- JAMB Error Popup Modal -->
+    <div id="jamb-error-backdrop">
+        <section id="jamb-error-modal" class="jamb-modal-message kind-error" role="alertdialog" aria-modal="true"
+            aria-labelledby="jamb-modal-message-title" aria-describedby="jamb-modal-message-content">
+            <button type="button" class="jamb-modal-message-close" aria-label="Close">×</button>
+            <header class="jamb-modal-message-head">
+                <span class="jamb-modal-message-icon" aria-hidden="true">×</span>
+                <h2 class="jamb-modal-message-title" id="jamb-modal-message-title">Error...</h2>
+            </header>
+            <div class="jamb-modal-message-content" id="jamb-modal-message-content">Profile Code does not exist</div>
+            <footer class="jamb-modal-message-actions">
+                <button type="button" class="jamb-modal-message-button">OK</button>
+            </footer>
+        </section>
+    </div>
+    <!-- Flutterwave Inline Checkout -->
+    <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+    <script>
+        // --- SETTINGS (Update your Flutterwave key & prices here) ---
+        const FLW_PUBLIC_KEY = "FLWPUBK_TEST-0bafc7e28409c89aa38e84f8551cb17b-X";
+        const PRICES = {
+            utmeMock: 7700, // Pay For UTME with Mock
+            utme: 6200,     // Pay For UTME
+            de: 6200        // Pay For DE
+        };
+
+        // Elements
+        const form = document.getElementById("ctl00");
+        const profileInput = document.getElementById("MainContent_Code");
+        const getDetailsBtn = document.getElementById("MainContent_btnDetails");
+        const loadingBox = document.getElementById("MainContent_ctl04");
+        const errorBox = document.getElementById("verify-error");
+        const dvAll = document.getElementById("dvall");
+
+        const lblSurname = document.getElementById("MainContent_lblsName");
+        const lblFirst = document.getElementById("MainContent_lblFname");
+        const lblMiddle = document.getElementById("MainContent_lblmName");
+        const txtGSM = document.getElementById("MainContent_txtGSM");
+        const txtEmail = document.getElementById("MainContent_txtEmail");
+
+        const btnUTMEMock = document.getElementById("MainContent_btnUTMEMock");
+        const btnUTME = document.getElementById("MainContent_btnUTME");
+        const btnDE = document.getElementById("MainContent_btnDE");
+        const btnUTMERetrieve = document.getElementById("MainContent_btnUTMERetrieve");
+        const btnDERetrieve = document.getElementById("MainContent_btnDERetrieve");
+        const payButtons = [btnUTMEMock, btnUTME, btnDE];
+        const payButtonLabels = new Map(payButtons.map(button => [button, button.value]));
+
+        function resetPayButtons() {
+            payButtons.forEach(button => {
+                button.disabled = false;
+                button.value = payButtonLabels.get(button);
+                button.classList.remove("is-processing");
+                button.removeAttribute("aria-busy");
+            });
+        }
+
+        const rdbBuy = document.getElementById("MainContent_rdbBuy");
+        const rdbRetrieve = document.getElementById("MainContent_rdbRetrieve");
+        const mainContentDiv = document.getElementById("MainContent_dvcontent");
+        const receiptView = document.getElementById("receipt-view");
+
+        function goToReceipt(reference) {
+            sessionStorage.setItem("kolly_allowed_receipt", reference);
+            window.location.href = `receipt/?ref=${encodeURIComponent(reference)}`;
+        }
+
+        function showReceiptView(order) {
+            const fullName = (order.fullName || "").trim();
+            const parts = fullName.split(/\s+/);
+            const formattedName = parts.length > 1
+                ? `${parts[parts.length - 1]}, ${parts.slice(0, -1).join(" ")}`
+                : (fullName || "-");
+            const option = order.option || "-";
+            const formattedCode = (order.profileCode || "").replace(/^(\d{4})(\d{4})(\d{2})$/, "$1 $2 $3");
+            const dateStr = order.createdAt
+                ? new Date(order.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+                : new Date().toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+            const optionType = option.includes("DE") ? "DE" : "UTME";
+
+            document.getElementById("rcpt-page-title").textContent = `Sales of Form (${optionType})`;
+            document.getElementById("rcpt-heading").textContent = `JAMB 2027 ${option} PIN Vending Details`;
+            document.getElementById("rcpt-type").textContent = option;
+            document.getElementById("rcpt-name").textContent = formattedName;
+            document.getElementById("rcpt-ref").textContent = order.displayReference || order.reference || "-";
+            document.getElementById("rcpt-profile").textContent = formattedCode || "-";
+            document.getElementById("rcpt-pin").textContent = (order.pin || "-").replace(/[\s-]+/g, "");
+            document.getElementById("rcpt-date").textContent = dateStr;
+            document.getElementById("rcpt-email").textContent = order.email || "None";
+            document.getElementById("rcpt-gsm").textContent = order.phone || "-";
+            document.getElementById("rcpt-amount").textContent = `Total Paid: ₦ ${Number(order.amount || 0).toLocaleString()}.00`;
+
+            mainContentDiv.style.display = "none";
+            receiptView.style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.getElementById("rcpt-back-btn").addEventListener("click", () => {
+            receiptView.style.display = "none";
+            mainContentDiv.style.display = "block";
+            dvAll.style.display = "none";
+        });
+        document.getElementById("rcpt-print-btn").addEventListener("click", () => window.print());
+
+        function updateModeButtons() {
+            dvAll.style.display = "none";
+            if (rdbRetrieve.checked) {
+                getDetailsBtn.style.display = "none";
+                btnUTMERetrieve.style.display = "inline-block";
+                btnDERetrieve.style.display = "inline-block";
+            } else {
+                getDetailsBtn.style.display = "inline-block";
+                btnUTMERetrieve.style.display = "none";
+                btnDERetrieve.style.display = "none";
+            }
+        }
+
+        rdbBuy.addEventListener("change", updateModeButtons);
+        rdbRetrieve.addEventListener("change", updateModeButtons);
+        updateModeButtons();
+
+        // Error Modal Elements & Helpers
+        const jambErrorBackdrop = document.getElementById("jamb-error-backdrop");
+        const jambErrorModal = document.getElementById("jamb-error-modal");
+        const jambErrorTitle = document.getElementById("jamb-modal-message-title");
+        const jambErrorContent = document.getElementById("jamb-modal-message-content");
+        const jambErrorCloseBtn = jambErrorModal.querySelector(".jamb-modal-message-close");
+        const jambErrorOkBtn = jambErrorModal.querySelector(".jamb-modal-message-button");
+
+        function showErrorModal(title, message) {
+            jambErrorTitle.textContent = title || "Error...";
+            jambErrorContent.textContent = message || "Profile Code does not exist";
+            jambErrorBackdrop.style.display = "flex";
+        }
+
+        function hideErrorModal() {
+            jambErrorBackdrop.style.display = "none";
+        }
+
+        jambErrorCloseBtn.addEventListener("click", hideErrorModal);
+        jambErrorOkBtn.addEventListener("click", hideErrorModal);
+        jambErrorBackdrop.addEventListener("click", (e) => {
+            if (e.target === jambErrorBackdrop) hideErrorModal();
+        });
+
+        let currentCandidate = {
+            profileCode: "",
+            fullName: ""
+        };
+
+        // 1. VERIFY PROFILE CODE ("Get details")
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (e.submitter === btnUTMERetrieve) {
+                handleRetrievePin("UTME", btnUTMERetrieve, "Get UTME PIN");
+                return;
+            }
+            if (e.submitter === btnDERetrieve) {
+                handleRetrievePin("DE", btnDERetrieve, "Get DE PIN");
+                return;
+            }
+            if (rdbRetrieve.checked) {
+                handleRetrievePin("UTME", btnUTMERetrieve, "Get UTME PIN");
+                return;
+            }
+
+            if (getDetailsBtn.disabled) return;
+
+            const profileId = profileInput.value.trim();
+            if (!profileId) return;
+
+            errorBox.style.display = "none";
+            dvAll.style.display = "none";
+            loadingBox.style.display = "block";
+            getDetailsBtn.disabled = true;
+            getDetailsBtn.value = "Processing...";
+            getDetailsBtn.classList.add("is-processing");
+            getDetailsBtn.setAttribute("aria-busy", "true");
+
+            try {
+                const res = await fetch("http://localhost:3000/api/verify-profile", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ profileId })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    // CASE A: "Retrieve PIN" is selected
+                    if (rdbRetrieve.checked) {
+                        if (data.alreadyPaid && data.savedOrder) {
+                            showReceiptView(data.savedOrder);
+                        } else {
+                            showErrorModal("Error...", "No PIN has been generated for this profile yet.");
+                        }
+                        return;
+                    }
+
+                    currentCandidate.profileCode = profileId;
+                    currentCandidate.fullName = data.Customer_Name;
+
+                    // ClubKonnect returns "FirstName MiddleName Surname"
+                    const parts = data.Customer_Name.trim().split(/\s+/);
+                    if (parts.length === 1) {
+                        lblSurname.textContent = parts[0];
+                        lblFirst.textContent = "-";
+                        lblMiddle.textContent = "-";
+                    } else {
+                        lblFirst.textContent = parts[0];
+                        lblSurname.textContent = parts[parts.length - 1];
+                        lblMiddle.textContent = parts.slice(1, -1).join(" ") || "-";
+                    }
+
+                    dvAll.style.display = "block";
+                } else {
+                    let msg = "Profile Code does not exist";
+                    if (res.status === 503 || res.status === 504) {
+                        msg = "JAMB verification service is temporarily busy. Please try again in a few minutes.";
+                    } else if (res.status !== 422 && data.error) {
+                        msg = data.error;
+                    }
+                    showErrorModal("Error...", msg);
+                }
+            } catch (err) {
+                showErrorModal("Error...", "Please check your internet connection and try again.");
+            } finally {
+                loadingBox.style.display = "none";
+                getDetailsBtn.disabled = false;
+                getDetailsBtn.value = "Get details";
+                getDetailsBtn.classList.remove("is-processing");
+                getDetailsBtn.removeAttribute("aria-busy");
+            }
+        });
+
+        async function handleRetrievePin(retrieveType, activeBtn, defaultLabel) {
+            const profileId = profileInput.value.trim();
+            if (!profileId) {
+                profileInput.focus();
+                return;
+            }
+            if (activeBtn.disabled) return;
+
+            loadingBox.style.display = "block";
+            btnUTMERetrieve.disabled = true;
+            btnDERetrieve.disabled = true;
+            activeBtn.value = "Processing...";
+            activeBtn.classList.add("is-processing");
+            activeBtn.setAttribute("aria-busy", "true");
+
+            try {
+                const res = await fetch("http://localhost:3000/api/verify-profile", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ profileId })
+                });
+                const data = await res.json();
+
+                if (!data.success) {
+                    let msg = "Profile Code does not exist";
+                    if (res.status === 503 || res.status === 504) {
+                        msg = "JAMB verification service is temporarily busy. Please try again in a few minutes.";
+                    } else if (res.status !== 422 && data.error) {
+                        msg = data.error;
+                    }
+                    showErrorModal("Error...", msg);
+                    return;
+                }
+
+                if (!data.alreadyPaid || !data.savedOrder) {
+                    showErrorModal("Error...", "No PIN has been generated for this profile yet.");
+                    return;
+                }
+
+                const order = data.savedOrder;
+                const option = (order.option || "").toLowerCase();
+                const isDEOrder = option.includes("de") || option.includes("direct");
+
+                if (retrieveType === "DE" && !isDEOrder) {
+                    showErrorModal("Error...", "No DE PIN has been generated for this profile yet.");
+                    return;
+                }
+                if (retrieveType === "UTME" && isDEOrder) {
+                    showErrorModal("Error...", "No UTME PIN has been generated for this profile yet.");
+                    return;
+                }
+                if (!order.reference) {
+                    showErrorModal("Error...", "The saved PIN is missing its receipt reference. Please contact support.");
+                    return;
+                }
+
+                goToReceipt(order.reference);
+            } catch (err) {
+                console.error("PIN retrieval failed:", err);
+                showErrorModal("Error...", "Please check your internet connection and try again.");
+            } finally {
+                loadingBox.style.display = "none";
+                btnUTMERetrieve.disabled = false;
+                btnDERetrieve.disabled = false;
+                activeBtn.value = defaultLabel;
+                activeBtn.classList.remove("is-processing");
+                activeBtn.removeAttribute("aria-busy");
+            }
+        }
+
+        // 2. RANDOM PIN GENERATOR (Temporary until JAMB approval)
+        function generateRandomPin() {
+            const digits = () => Math.floor(1000 + Math.random() * 9000);
+            return `${digits()}${digits()}${digits()}${digits()}`;
+        }
+
+        // 3. LAUNCH FLUTTERWAVE FOR CHOSEN OPTION
+        async function startPayment(optionLabel, amount, activePayButton) {
+            if (activePayButton.disabled) return;
+
+            const gsm = txtGSM.value.trim();
+            const email = txtEmail.value.trim();
+
+            if (!gsm) {
+                alert("Please enter your GSM phone number.");
+                txtGSM.focus();
+                return;
+            }
+            if (!email || !email.includes("@")) {
+                alert("Please enter a valid email address.");
+                txtEmail.focus();
+                return;
+            }
+
+            // Turn ON processing animation + "Please wait..." box
+            loadingBox.style.display = "block";
+            payButtons.forEach(button => {
+                button.disabled = true;
+            });
+            activePayButton.value = "Processing...";
+            activePayButton.classList.add("is-processing");
+            activePayButton.setAttribute("aria-busy", "true");
+
+            // Check MongoDB BEFORE opening Flutterwave so user can't pay twice
+            try {
+                const checkRes = await fetch(`http://localhost:3000/api/check-paid/${encodeURIComponent(currentCandidate.profileCode)}`);
+                const checkData = await checkRes.json();
+                if (!checkRes.ok) {
+                    throw new Error(checkData.error || "Could not check previous payment status.");
+                }
+                if (checkData.alreadyPaid) {
+                    if (checkData.order && checkData.order.reference) {
+                        goToReceipt(checkData.order.reference);
+                        return;
+                    }
+                    loadingBox.style.display = "none";
+                    resetPayButtons();
+                    dvAll.style.display = "none";
+                    showErrorModal("Already Paid", "A PIN has already been generated, but its receipt reference is unavailable. Use Retrieve PIN or contact support.");
+                    return;
+                }
+            } catch (err) {
+                console.error("Paid check failed:", err);
+                loadingBox.style.display = "none";
+                resetPayButtons();
+                showErrorModal("Payment check unavailable", "We couldn't confirm whether this Profile Code has already paid. Please try again later.");
+                return;
+            }
+
+            const txRef = "JAMB-" + Date.now();
+
+            let modal;
+            let paymentCompleted = false;
+            try {
+                if (typeof FlutterwaveCheckout !== "function") {
+                    throw new Error("Flutterwave script did not load");
+                }
+
+                modal = FlutterwaveCheckout({
+                    public_key: FLW_PUBLIC_KEY,
+                    tx_ref: txRef,
+                    amount: amount,
+                    currency: "NGN",
+                    payment_options: "card, banktransfer, ussd",
+                    customer: {
+                        email: email,
+                        phone_number: gsm,
+                        name: currentCandidate.fullName
+                    },
+                    meta: {
+                        profile_code: currentCandidate.profileCode,
+                        option: optionLabel
+                    },
+                    customizations: {
+                        title: "Kolly - JAMB e-PIN",
+                        description: `${optionLabel} (${currentCandidate.profileCode})`
+                    },
+                    callback: async function (response) {
+                        if (response.status === "successful" || response.status === "completed") {
+                            paymentCompleted = true;
+                            if (modal && typeof modal.close === "function") {
+                                modal.close();
+                            }
+
+                            dvAll.style.display = "none";
+                            loadingBox.style.display = "block";
+
+                            const generatedPin = generateRandomPin();
+                            const baseRef = response.tx_ref || txRef;
+                            const finalRef = baseRef + " (Testing)";
+                            const order = {
+                                fullName: currentCandidate.fullName,
+                                profileCode: currentCandidate.profileCode,
+                                option: optionLabel,
+                                amount: amount,
+                                pin: generatedPin,
+                                reference: baseRef,
+                                displayReference: finalRef,
+                                email: email,
+                                phone: gsm,
+                                createdAt: new Date().toISOString()
+                            };
+
+                            try {
+                                const saveRes = await fetch("http://localhost:3000/api/send-pin", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        email: email,
+                                        phone: gsm,
+                                        name: currentCandidate.fullName,
+                                        profileCode: currentCandidate.profileCode,
+                                        option: optionLabel,
+                                        amount: amount,
+                                        pin: generatedPin,
+                                        reference: finalRef,
+                                        rawReference: baseRef
+                                    })
+                                });
+                                const saveData = await saveRes.json();
+                                if (!saveRes.ok || !saveData.saved) {
+                                    if (saveData.alreadyPaid && saveData.savedOrder && saveData.savedOrder.reference) {
+                                        goToReceipt(saveData.savedOrder.reference);
+                                        return;
+                                    }
+                                    throw new Error(saveData.error || "The paid PIN could not be saved.");
+                                }
+                                console.log("Save & Notification status:", saveData);
+                                goToReceipt(baseRef);
+                            } catch (err) {
+                                console.error("Save & notification error:", err);
+                                loadingBox.style.display = "none";
+                                resetPayButtons();
+                                showReceiptView(order);
+                                showErrorModal("Payment completed", "Your payment succeeded, but the receipt could not be saved. Keep this receipt and contact support.");
+                            }
+                        } else {
+                            loadingBox.style.display = "none";
+                            resetPayButtons();
+                        }
+                    },
+                    onclose: function () {
+                        if (paymentCompleted) return;
+                        loadingBox.style.display = "none";
+                        resetPayButtons();
+                    }
+                });
+            } catch (err) {
+                console.error("Flutterwave checkout error:", err);
+                loadingBox.style.display = "none";
+                resetPayButtons();
+                showErrorModal("Checkout unavailable", "We couldn't open the payment checkout. Please check your internet and try again.");
+            }
+        }
+
+        // Attach the 3 payment buttons
+        btnUTMEMock.addEventListener("click", () => startPayment("UTME with Mock", PRICES.utmeMock, btnUTMEMock));
+        btnUTME.addEventListener("click", () => startPayment("UTME", PRICES.utme, btnUTME));
+        btnDE.addEventListener("click", () => startPayment("Direct Entry (DE)", PRICES.de, btnDE));
+
+    </script>
+</body>
+<!-- END BODY -->
+
+</html>

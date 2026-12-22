@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <title>Kolly - Sales of Form</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&amp;subset=all" rel="stylesheet" type="text/css" />
+    <link href="../assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/global/plugins/uniform/css/uniform.default.css" rel="stylesheet" type="text/css" />
+    <link href="../assets/admin/pages/css/login-soft.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../assets/admin/css/candpay-modernf659.css?v=20261209.1" />
+    <style>
+        .bg-slideshow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background-color: #f4f8f5; }
+        .bg-slideshow__slide { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+        .bg-slideshow__slide--one { background-image: url("../assets/admin/pages/media/bg/3.jpg"); }
+
+        .candpay-modern .account.rcpt-account {
+            background-color: rgb(255, 255, 255) !important;
+            border: 0.8px solid rgb(220, 231, 223) !important;
+            border-radius: 14px !important;
+            box-shadow: rgba(23, 60, 40, 0.04) 0px 8px 30px 0px !important;
+            box-sizing: border-box !important;
+            color: rgb(41, 68, 56) !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+            font-size: 13px !important;
+            line-height: 18.5714px !important;
+            max-width: 900px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            padding: 14px 16px !important;
+            overflow: hidden !important;
+        }
+        .cp-icon {
+            width: 16px; height: 16px; fill: none; stroke: currentColor;
+            stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle;
+        }
+        @media print {
+            .bg-slideshow, .logo, .copyright, .cp-back, .cp-receipt-print { display: none !important; }
+            .candpay-modern .account.rcpt-account { border: none !important; box-shadow: none !important; padding: 0 !important; }
+        }
+    </style>
+    <script>
+        (function () {
+            const ref = new URLSearchParams(window.location.search).get("ref");
+            const allowedRef = sessionStorage.getItem("kolly_allowed_receipt");
+            if (!ref || !allowedRef || allowedRef !== ref) {
+                window.location.replace("../");
+            }
+        })();
+    </script>
+</head>
+<body class="candpay-modern login" style="background:#fff">
+    <div class="bg-slideshow" aria-hidden="true">
+        <div class="bg-slideshow__slide bg-slideshow__slide--one"></div>
+    </div>
+
+    <div class="logo">
+        <a href="../"><img src="../assets/admin/img/logo_big.png" alt="logo" /></a>
+    </div>
+
+    <div id="dvform" class="row" style="margin-left:2px;margin-right:2px">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="account rcpt-account" style="background-color:#fff">
+                <div class="cp-page cp-sales-page">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <h3 class="page-title">
+                                <i class="fa fa-newspaper-o" style="margin-right: 4px"></i><span id="rcpt-page-title">Sales of Form (UTME)</span>
+                            </h3>
+                        </div>
+                        <a class="btn cp-back cp-has-icon" id="rcpt-back-btn" href="../" data-cp-back="" data-processing="off" aria-label="Go to previous page">
+                            <svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"></path></svg>Back
+                        </a>
+                        <div class="tools">
+                            <a href="javascript:;" class="collapse"></a>
+                        </div>
+                    </div>
+
+                    <div id="MainContent_dvcontent">
+                        <div id="MainContent_salesPanel">
+                            <div id="rcpt-loading" style="padding:20px 8px; font-size:13px; color:#38674d;">Loading receipt details...</div>
+
+                            <div id="dvall" class="row" style="display:none;">
+                                <div id="MainContent_pnlDetails" style="background-color:Transparent;">
+                                    <table class="style9 cp-receipt-table" style="width: 100%; font-family: 'Trebuchet MS', Calibri, sans-serif; font-size: small">
+                                        <tbody>
+                                            <tr class="cp-receipt-heading">
+                                                <td style="text-align:left; padding-left:5px; width: 20%">
+                                                    <img src="../assets/admin/img/logo_big.png" style="height:48px;" alt="Logo">
+                                                </td>
+                                                <td style="font-size:large" id="rcpt-heading">JAMB 2027 UTME PIN Vending Details</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Registration Type:</td>
+                                                <td><span id="MainContent_lblRegistrationType"><b>-</b></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Name:</td>
+                                                <td><span id="MainContent_lblName">-</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Receipt No:</td>
+                                                <td><span id="MainContent_lblReceiptNo">-</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Profile Code:</td>
+                                                <td><span id="MainContent_lblProfileCode">-</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>PIN:</td>
+                                                <td><span id="MainContent_lblPIN"><b>-</b></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Date/Time Vended:</td>
+                                                <td><span id="MainContent_LblDate">-</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Email:</td>
+                                                <td><span id="MainContent_lblEmail"><b>None</b></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>GSM No:</td>
+                                                <td><span id="MainContent_LblGSMNo"><b>-</b></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Teller Name:</td>
+                                                <td><span id="MainContent_LblTellerName"><b>Kolly Online</b></span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>SellingPoint Name:</td>
+                                                <td><span id="MainContent_lblSellingPointName"><b>Kolly e-PIN Portal</b></span></td>
+                                            </tr>
+                                            <tr class="cp-receipt-total">
+                                                <td>Amount:</td>
+                                                <td><span id="MainContent_LblAmount"></span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div>
+                                        <button type="button" id="btnprint" class="btn blue cp-receipt-print cp-has-icon">
+                                            <svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Z"></path></svg>
+                                            Print Receipt<i class="icon-printer m-icon-white"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright" style="color:#235b2b;">
+        2026 &copy; Joint Admissions and Matriculation Board (JAMB)
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const refParam = params.get("ref");
+        const loadingEl = document.getElementById("rcpt-loading");
+        const receiptDetails = document.getElementById("dvall");
+
+        document.getElementById("btnprint").addEventListener("click", () => window.print());
+
+        function buildAmountBreakdown(option, totalAmount) {
+            const isMock = option.toLowerCase().includes("mock");
+            const items = [
+                ["Application", 3500],
+                ["CBT Centre Examination Service Charge", 1500],
+                ...(isMock ? [["Optional Mock", 1500]] : []),
+                ["CBT Centre Registration Service Charge", 700],
+                ["Bank Charges/Commission", 500]
+            ];
+            const breakdown = document.createElement("ul");
+
+            items.forEach(([label, amount]) => {
+                const item = document.createElement("li");
+                item.textContent = `${label}: ₦ ${amount.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
+                breakdown.appendChild(item);
+            });
+
+            const totalItem = document.createElement("li");
+            const totalLabel = document.createElement("strong");
+            const numericTotal = Number(totalAmount);
+            const formattedTotal = Number.isFinite(numericTotal) ? numericTotal.toLocaleString("en-US", { minimumFractionDigits: 2 }) : "0.00";
+            totalLabel.textContent = `Total: ₦ ${formattedTotal}`;
+            totalItem.appendChild(totalLabel);
+            breakdown.appendChild(totalItem);
+
+            return breakdown;
+        }
+
+        async function loadReceipt() {
+            if (!refParam) {
+                window.location.replace("../");
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:3000/api/check-payment?ref=${encodeURIComponent(refParam)}`);
+                const data = await res.json();
+
+                if (!res.ok || !data.success || !data.order) {
+                    window.location.replace("../");
+                    return;
+                }
+
+                const order = data.order;
+                const fullName = (order.fullName || "").trim();
+                const nameParts = fullName.split(/\s+/);
+                const formattedName = nameParts.length > 1
+                    ? `${nameParts[nameParts.length - 1]}, ${nameParts.slice(0, -1).join(" ")}`
+                    : (fullName || "-");
+                const option = order.option || "-";
+                const isDE = /\bDE\b/i.test(option);
+                const formattedDate = order.createdAt
+                    ? new Date(order.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+                    : "-";
+                const cleanPin = (order.pin || "").replace(/[\s-]+/g, "");
+
+                document.getElementById("rcpt-page-title").textContent = `Sales of Form (${isDE ? "DE" : "UTME"})`;
+                document.getElementById("rcpt-heading").textContent = `JAMB 2027 ${option} PIN Vending Details`;
+                document.querySelector("#MainContent_lblRegistrationType b").textContent = option;
+                document.getElementById("MainContent_lblName").textContent = formattedName;
+                document.getElementById("MainContent_lblReceiptNo").textContent = order.displayReference || order.reference || "-";
+                document.getElementById("MainContent_lblProfileCode").textContent = order.profileCode || "-";
+                document.querySelector("#MainContent_lblPIN b").textContent = cleanPin || "-";
+                document.getElementById("MainContent_LblDate").textContent = formattedDate;
+                document.querySelector("#MainContent_lblEmail b").textContent = order.email || "None";
+                document.querySelector("#MainContent_LblGSMNo b").textContent = order.phone || "-";
+
+                const amountEl = document.getElementById("MainContent_LblAmount");
+                amountEl.replaceChildren(buildAmountBreakdown(option, order.amount));
+
+                loadingEl.style.display = "none";
+                receiptDetails.style.display = "block";
+            } catch (err) {
+                console.error("Receipt lookup failed:", err);
+                window.location.replace("../");
+            }
+        }
+
+        document.getElementById("rcpt-back-btn").addEventListener("click", (event) => {
+            if (document.referrer && (document.referrer.includes("querypayment") || document.referrer.includes("initPay"))) {
+                event.preventDefault();
+                history.back();
+            }
+        });
+
+        loadReceipt();
+    </script>
+</body>
+</html>
