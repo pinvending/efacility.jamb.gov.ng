@@ -1047,7 +1047,7 @@
 
         function goToReceipt(reference) {
             sessionStorage.setItem("kolly_allowed_receipt", reference);
-            window.location.href = `receipt/?ref=${encodeURIComponent(reference)}`;
+            window.location.href = `../receipt/?ref=${encodeURIComponent(reference)}`;
         }
 
         function showReceiptView(order) {
