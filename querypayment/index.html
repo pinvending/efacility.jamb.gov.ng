@@ -650,7 +650,7 @@
         const infoMsg = document.getElementById("qp-info-msg");
 
         function goToReceipt(reference) {
-            sessionStorage.setItem("kolly_allowed_receipt", reference);
+            sessionStorage.setItem("JAMB_allowed_receipt", reference);
             window.location.href = `../receipt/?ref=${encodeURIComponent(reference)}`;
         }
 

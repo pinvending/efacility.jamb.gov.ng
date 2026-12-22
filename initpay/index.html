@@ -837,8 +837,8 @@
                             <div class="cp-receipt-row"><span class="cp-receipt-label">Date/Time Vended:</span><span id="rcpt-date" class="cp-receipt-val">-</span></div>
                             <div class="cp-receipt-row"><span class="cp-receipt-label">Email:</span><span id="rcpt-email" class="cp-receipt-val is-bold">-</span></div>
                             <div class="cp-receipt-row"><span class="cp-receipt-label">GSM No:</span><span id="rcpt-gsm" class="cp-receipt-val is-bold">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Teller Name:</span><span class="cp-receipt-val is-bold">Kolly Online</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">SellingPoint Name:</span><span class="cp-receipt-val is-bold">Kolly e-PIN Portal</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Teller Name:</span><span class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">SellingPoint Name:</span><span class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
                             <div class="cp-receipt-row" style="grid-column: 1 / -1; border-bottom:none;">
                                 <span class="cp-receipt-label">Amount:</span>
                                 <span id="rcpt-amount" class="cp-receipt-val">-</span>
@@ -1047,7 +1047,7 @@
         const receiptView = document.getElementById("receipt-view");
 
         function goToReceipt(reference) {
-            sessionStorage.setItem("kolly_allowed_receipt", reference);
+            sessionStorage.setItem("JAMB_allowed_receipt", reference);
             window.location.href = `receipt/?ref=${encodeURIComponent(reference)}`;
         }
 
@@ -1374,7 +1374,7 @@
                         option: optionLabel
                     },
                     customizations: {
-                        title: "Kolly - JAMB e-PIN",
+                        title: "JAMB e-Facility",
                         description: `${optionLabel} (${currentCandidate.profileCode})`
                     },
                     callback: async function (response) {
