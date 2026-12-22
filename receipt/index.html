@@ -247,7 +247,7 @@
         }
 
         document.getElementById("rcpt-back-btn").addEventListener("click", (event) => {
-            if (document.referrer && (document.referrer.includes("querypayment") || document.referrer.includes("initPay"))) {
+            if (document.referrer && (document.referrer.includes("querypayment") || document.referrer.includes("initpay"))) {
                 event.preventDefault();
                 history.back();
             }
