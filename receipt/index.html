@@ -203,7 +203,7 @@
             }
 
             try {
-                const res = await fetch(`https://pin-backend.ethiodeploy.app/api/check-payment?ref=${encodeURIComponent(refParam)}`);
+                const res = await fetch(`https://pin-backend.up.railway.app/api/check-payment?ref=${encodeURIComponent(refParam)}`);
                 const data = await res.json();
 
                 if (!res.ok || !data.success || !data.order) {

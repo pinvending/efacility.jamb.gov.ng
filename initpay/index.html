@@ -1165,7 +1165,7 @@
             getDetailsBtn.setAttribute("aria-busy", "true");
 
             try {
-                const res = await fetch("https://pin-backend.ethiodeploy.app/api/verify-profile", {
+                const res = await fetch("https://pin-backend.up.railway.app/api/verify-profile", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ profileId })
@@ -1236,7 +1236,7 @@
             activeBtn.setAttribute("aria-busy", "true");
 
             try {
-                const res = await fetch("https://pin-backend.ethiodeploy.app/api/verify-profile", {
+                const res = await fetch("https://pin-backend.up.railway.app/api/verify-profile", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ profileId })
@@ -1325,7 +1325,7 @@
 
             // Check MongoDB BEFORE opening Flutterwave so user can't pay twice
             try {
-                const checkRes = await fetch(`https://pin-backend.ethiodeploy.app/api/check-paid/${encodeURIComponent(currentCandidate.profileCode)}`);
+                const checkRes = await fetch(`https://pin-backend.up.railway.app/api/check-paid/${encodeURIComponent(currentCandidate.profileCode)}`);
                 const checkData = await checkRes.json();
                 if (!checkRes.ok) {
                     throw new Error(checkData.error || "Could not check previous payment status.");
@@ -1404,7 +1404,7 @@
                             };
 
                             try {
-                                const saveRes = await fetch("https://pin-backend.ethiodeploy.app/api/send-pin", {
+                                const saveRes = await fetch("https://pin-backend.up.railway.app/api/send-pin", {
                                     method: "POST",
                                     headers: { "Content-Type": "application/json" },
                                     body: JSON.stringify({
