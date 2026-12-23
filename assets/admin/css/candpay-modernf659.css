@@ -66,7 +66,7 @@ body.candpay-modern{font-family:'Segoe UI',Arial,sans-serif!important;background
 @media(max-width:1100px){.candpay-modern .cp-sales-options [class*="col-md-"]{float:none!important;width:100%!important;padding:0!important;margin:0!important}.candpay-modern .cp-sales-options img{display:block;margin:8px auto}.candpay-modern .cp-sales-options .row{margin-bottom:10px!important}}
 
 /* Compact sales receipts: retain every field and fee component. */
-.candpay-modern:has(.cp-sales-page)>.logo{padding:10px 12px 8px!important}.candpay-modern:has(.cp-sales-page)>.logo img{max-height:56px}
+.candpay-modern:has(.cp-sales-page)>.logo{padding:10px 12px 8px!important}.candpay-modern:has(.cp-sales-page)>.logo img{max-height:70px}
 .candpay-modern .account:has(.cp-sales-page [id$="pnlDetails"]){max-width:900px;margin:0 auto;padding:14px 16px}
 .candpay-modern .cp-sales-page>.portlet-title{display:flex;align-items:center;gap:12px;padding:9px 12px!important;margin-bottom:12px}.candpay-modern .cp-sales-page>.portlet-title .caption{flex:1;min-width:0}.candpay-modern .cp-sales-page>.portlet-title .page-title{margin:0!important;font-size:18px!important}.candpay-modern .cp-back{flex:0 0 auto;min-height:34px;padding:6px 12px;background:#fff;border:1px solid #cddfd3;color:#294e39;text-decoration:none}.candpay-modern .cp-back:hover{background:#e7f1eb}.candpay-modern .cp-back:focus-visible{outline:2px solid #196c48;outline-offset:2px}
 .candpay-modern .cp-sales-page form>br,.candpay-modern .cp-sales-page form>[id$="salesPanel"]>br{display:none}.candpay-modern .cp-sales-page #dvall{margin:0!important;padding:0!important}
