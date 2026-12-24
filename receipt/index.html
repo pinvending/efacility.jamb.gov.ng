@@ -46,7 +46,7 @@
     <script>
         (function () {
             const ref = new URLSearchParams(window.location.search).get("ref");
-            const allowedRef = sessionStorage.getItem("kolly_allowed_receipt");
+            const allowedRef = sessionStorage.getItem("JAMB_allowed_receipt");
             if (!ref || !allowedRef || allowedRef !== ref) {
                 window.location.replace("../");
             }
