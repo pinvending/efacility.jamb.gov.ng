@@ -552,6 +552,7 @@
                 display: none;
             }
         }
+
         .Searchfield {
             width: 150px;
             box-sizing: border-box;
@@ -591,6 +592,7 @@
             color: #294438;
             background: #fff;
         }
+
         .cp-sales-header {
             display: flex;
             justify-content: space-between;
@@ -599,6 +601,7 @@
             background: #f4f9f6;
             border-bottom: 1px solid #dfeae3;
         }
+
         .cp-sales-header h3 {
             margin: 0;
             font-size: 18px;
@@ -608,6 +611,7 @@
             align-items: center;
             gap: 8px;
         }
+
         .cp-back-btn {
             display: inline-flex;
             align-items: center;
@@ -621,8 +625,15 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .cp-back-btn:hover { background: #eef6f1; }
-        .cp-receipt-body { padding: 24px 28px; }
+
+        .cp-back-btn:hover {
+            background: #eef6f1;
+        }
+
+        .cp-receipt-body {
+            padding: 24px 28px;
+        }
+
         .cp-receipt-title-row {
             display: flex;
             align-items: center;
@@ -631,18 +642,25 @@
             border-bottom: 1px solid #e6eeea;
             margin-bottom: 6px;
         }
-        .cp-receipt-title-row img { height: 42px; width: auto; }
+
+        .cp-receipt-title-row img {
+            height: 42px;
+            width: auto;
+        }
+
         .cp-receipt-title-row h2 {
             margin: 0;
             font-size: 19px;
             font-weight: 600;
             color: #174e38;
         }
+
         .cp-receipt-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             column-gap: 36px;
         }
+
         .cp-receipt-row {
             display: grid;
             grid-template-columns: 145px 1fr;
@@ -652,10 +670,25 @@
             font-size: 13px;
             align-items: start;
         }
-        .cp-receipt-label { color: #6c8575; font-weight: 500; }
-        .cp-receipt-val { color: #294438; overflow-wrap: anywhere; }
-        .cp-receipt-val.is-bold { font-weight: 700; }
-        .cp-receipt-actions { margin-top: 20px; }
+
+        .cp-receipt-label {
+            color: #6c8575;
+            font-weight: 500;
+        }
+
+        .cp-receipt-val {
+            color: #294438;
+            overflow-wrap: anywhere;
+        }
+
+        .cp-receipt-val.is-bold {
+            font-weight: 700;
+        }
+
+        .cp-receipt-actions {
+            margin-top: 20px;
+        }
+
         .cp-print-btn {
             display: inline-flex;
             align-items: center;
@@ -669,15 +702,39 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .cp-print-btn:hover { background: #095536; }
-        @media (max-width: 720px) {
-            .cp-receipt-grid { grid-template-columns: 1fr; }
-            .cp-receipt-row { grid-template-columns: 120px 1fr; }
-            .cp-receipt-body { padding: 16px; }
+
+        .cp-print-btn:hover {
+            background: #095536;
         }
+
+        @media (max-width: 720px) {
+            .cp-receipt-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cp-receipt-row {
+                grid-template-columns: 120px 1fr;
+            }
+
+            .cp-receipt-body {
+                padding: 16px;
+            }
+        }
+
         @media print {
-            .bg-slideshow, .logo, .copyright, .cp-back-btn, .cp-receipt-actions { display: none !important; }
-            .account { box-shadow: none !important; border: none !important; }
+
+            .bg-slideshow,
+            .logo,
+            .copyright,
+            .cp-back-btn,
+            .cp-receipt-actions {
+                display: none !important;
+            }
+
+            .account {
+                box-shadow: none !important;
+                border: none !important;
+            }
         }
     </style>
 </head>
@@ -735,15 +792,19 @@
                                     <div class="ip-lookup-actions">
                                         <input type="submit" name="ctl00$MainContent$btnDetails" value="Get details"
                                             id="MainContent_btnDetails" class="ip-button" Border="" />
-                                        <input type="submit" name="ctl00$MainContent$btnUTMERetrieve" value="Get UTME PIN"
-                                            id="MainContent_btnUTMERetrieve" class="ip-button" style="display:none;" Border="" />
+                                        <input type="submit" name="ctl00$MainContent$btnUTMERetrieve"
+                                            value="Get UTME PIN" id="MainContent_btnUTMERetrieve" class="ip-button"
+                                            style="display:none;" Border="" />
                                         <input type="submit" name="ctl00$MainContent$btnDERetrieve" value="Get DE PIN"
-                                            id="MainContent_btnDERetrieve" class="ip-button" style="display:none;" Border="" />
+                                            id="MainContent_btnDERetrieve" class="ip-button" style="display:none;"
+                                            Border="" />
                                     </div>
                                     <p class="ip-hint">Enter the profile code associated with your registration.</p>
                                 </div>
                                 <!-- Error message if Profile Code fails -->
-                                <p id="verify-error" style="display:none; color:#c0392b; font-size:12px; font-weight:600; margin-top:10px;"></p>
+                                <p id="verify-error"
+                                    style="display:none; color:#c0392b; font-size:12px; font-weight:600; margin-top:10px;">
+                                </p>
 
                                 <!-- Hidden until "Get details" succeeds -->
                                 <div id="dvall" style="display:none;">
@@ -773,7 +834,8 @@
                                                 <dt>GSM number</dt>
                                                 <dd>
                                                     <span id="MainContent_LblGSMNo">
-                                                        <input type="tel" id="MainContent_txtGSM" placeholder="08012345678"
+                                                        <input type="tel" id="MainContent_txtGSM"
+                                                            placeholder="08012345678"
                                                             style="width:100%; height:32px; border:1px solid #cddfd3; border-radius:6px; padding:4px 8px; font-size:13px; font-weight:500; color:#294e39;" />
                                                     </span>
                                                 </dd>
@@ -781,9 +843,11 @@
                                         </dl>
 
                                         <div class="ip-email">
-                                            <label for="MainContent_txtEmail" class="ip-label">Email address for payment details</label>
-                                            <input name="ctl00$MainContent$txtEmail" type="email" id="MainContent_txtEmail"
-                                                class="form-control" placeholder="e.g. candidate@gmail.com">
+                                            <label for="MainContent_txtEmail" class="ip-label">Email address for payment
+                                                details</label>
+                                            <input name="ctl00$MainContent$txtEmail" type="email"
+                                                id="MainContent_txtEmail" class="form-control"
+                                                placeholder="e.g. candidate@gmail.com">
                                         </div>
 
                                         <div class="ip-eligibility"></div>
@@ -796,11 +860,11 @@
                                                     value="Pay For UTME with Mock" id="MainContent_btnUTMEMock"
                                                     class="ip-button" style="padding-left:14px !important;" />
                                                 <input type="button" name="ctl00$MainContent$btnUTME"
-                                                    value="Pay For UTME" id="MainContent_btnUTME"
-                                                    class="ip-button" style="padding-left:14px !important;" />
-                                                <input type="button" name="ctl00$MainContent$btnDE"
-                                                    value="Pay For DE" id="MainContent_btnDE"
-                                                    class="ip-button" style="padding-left:14px !important;" />
+                                                    value="Pay For UTME" id="MainContent_btnUTME" class="ip-button"
+                                                    style="padding-left:14px !important;" />
+                                                <input type="button" name="ctl00$MainContent$btnDE" value="Pay For DE"
+                                                    id="MainContent_btnDE" class="ip-button"
+                                                    style="padding-left:14px !important;" />
                                             </div>
                                         </div>
                                     </div>
@@ -820,7 +884,8 @@
                 <!-- Receipt View (Hidden until PIN is bought or retrieved) -->
                 <div id="receipt-view" class="cp-page cp-sales-page" style="display:none;">
                     <div class="cp-sales-header">
-                        <h3><i class="fa fa-newspaper-o"></i> <span id="rcpt-page-title">Sales of Form (UTME)</span></h3>
+                        <h3><i class="fa fa-newspaper-o"></i> <span id="rcpt-page-title">Sales of Form (UTME)</span>
+                        </h3>
                         <button type="button" id="rcpt-back-btn" class="cp-back-btn">&larr; Back</button>
                     </div>
                     <div id="rcpt-print-area" class="cp-receipt-body">
@@ -829,16 +894,26 @@
                             <h2 id="rcpt-heading">JAMB 2027 UTME PIN Vending Details</h2>
                         </div>
                         <div class="cp-receipt-grid">
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Registration Type:</span><span id="rcpt-type" class="cp-receipt-val is-bold">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Name:</span><span id="rcpt-name" class="cp-receipt-val">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Receipt No:</span><span id="rcpt-ref" class="cp-receipt-val">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Profile Code:</span><span id="rcpt-profile" class="cp-receipt-val">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">PIN:</span><span id="rcpt-pin" class="cp-receipt-val is-bold" style="letter-spacing:1px;">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Date/Time Vended:</span><span id="rcpt-date" class="cp-receipt-val">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Email:</span><span id="rcpt-email" class="cp-receipt-val is-bold">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">GSM No:</span><span id="rcpt-gsm" class="cp-receipt-val is-bold">-</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">Teller Name:</span><span class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
-                            <div class="cp-receipt-row"><span class="cp-receipt-label">SellingPoint Name:</span><span class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Registration Type:</span><span
+                                    id="rcpt-type" class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Name:</span><span id="rcpt-name"
+                                    class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Receipt No:</span><span
+                                    id="rcpt-ref" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Profile Code:</span><span
+                                    id="rcpt-profile" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">PIN:</span><span id="rcpt-pin"
+                                    class="cp-receipt-val is-bold" style="letter-spacing:1px;">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Date/Time Vended:</span><span
+                                    id="rcpt-date" class="cp-receipt-val">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Email:</span><span
+                                    id="rcpt-email" class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">GSM No:</span><span id="rcpt-gsm"
+                                    class="cp-receipt-val is-bold">-</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">Teller Name:</span><span
+                                    class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
+                            <div class="cp-receipt-row"><span class="cp-receipt-label">SellingPoint Name:</span><span
+                                    class="cp-receipt-val is-bold">JAMB e-Facility</span></div>
                             <div class="cp-receipt-row" style="grid-column: 1 / -1; border-bottom:none;">
                                 <span class="cp-receipt-label">Amount:</span>
                                 <span id="rcpt-amount" class="cp-receipt-val">-</span>
@@ -940,7 +1015,8 @@
             font-size: 14px !important;
             font-weight: 400 !important;
             color: #5c6b63 !important;
-            padding: 0 24px 12px 78px !important; /* Lines up straight under "Error..." */
+            padding: 0 24px 12px 78px !important;
+            /* Lines up straight under "Error..." */
             margin: -6px 0 0 0 !important;
         }
 
@@ -969,6 +1045,7 @@
         #jamb-error-modal .jamb-modal-message-button:hover {
             background: #055839 !important;
         }
+
         #jamb-error-backdrop {
             position: fixed;
             inset: 0;
@@ -1003,7 +1080,7 @@
 
     <script>
         // --- SETTINGS (Update your Flutterwave key & prices here) ---
-        const FLW_PUBLIC_KEY = "FLWPUBK_TEST-0bafc7e28409c89aa38e84f8551cb17b-X";
+        const FLW_PUBLIC_KEY = "FLWPUBK-8c3b57d01c99d3fdd6068bc9d39f0880-X";
         const PRICES = {
             utmeMock: 7700, // Pay For UTME with Mock
             utme: 6200,     // Pay For UTME
@@ -1048,7 +1125,10 @@
 
         function goToReceipt(reference) {
             sessionStorage.setItem("JAMB_allowed_receipt", reference);
-            window.location.href = `receipt/?ref=${encodeURIComponent(reference)}`;
+            window.location.href = new URL(
+                `receipt/?ref=${encodeURIComponent(reference)}`,
+                document.baseURI
+            ).href;
         }
 
         function showReceiptView(order) {
